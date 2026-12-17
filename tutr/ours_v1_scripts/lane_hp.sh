@@ -1,0 +1,3 @@
+#!/bin/bash
+# 순서대로 실행: lane_hp.sh "ds lr tag m" "ds lr tag m" ...
+S=$(cd "$(dirname "$0")" && pwd); for a in "$@"; do set -- $a; bash $S/run_hp.sh $1 $2 $3 $4; done; echo "LANE_DONE"

@@ -1,0 +1,2496 @@
+{
+ "name": "ours_v1",
+ "defined": "2026-12-07 사용자 지시 \"1R을 ours의 기본\": ours_v1 = 1라운드×100 epoch 판 ours_cx_lr3e4_r4_1r100 (+ val 선택 칸 수 + 새 융합 규칙 fuse_seq + 집합 보존 재정렬). 이전 3라운드 정의는 previous_3round.",
+ "backbone": "TUTR (아키텍처 무변경)",
+ "method": {
+  "theta0": "Vanilla best epoch 0~199 (고정)",
+  "expert": "LoRA r4 alpha2, 학습률 3e-4 (--o13_lr 0.0003), 1라운드 × 100 epoch (--epochs 100, 코드 기본값), best = val r 최소",
+  "mining": "θ0 로 융합 오차 r 상위 1% 장면 1회 채굴 → GAL 생성기 증강, r 기준 재표집",
+  "loss": "regC: 회귀=정답 최근접 앵커(--cx_reg closest), 점수 라벨에 칸 앵커 beta 0.5 혼합(--cx_beta 0.5, --cx_g0 base), 손해 항 lamL 1.0. 꼬리 가중 없음",
+  "fusion": "fuse_seq(칸별 순차 새로움 조건, FUSE_RULE=seq). m 은 val minADE@5 로 선택: LIS-ss 2 · LIS-NY 4 · inD 4",
+  "postprocess": "집합 보존 재정렬 (minADE@5·Top1% 불변, Col-I 비증가)"
+ },
+ "code": {
+  "trainer": {
+   "path": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/tutr_cycle_trainer.py",
+   "md5": "584181b3420b18a11b67ed0bbeec5746",
+   "backup_before_tailw": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/tutr_cycle_trainer.py.bak_cx_tailw_20261206"
+  },
+  "chain": {
+   "path": "/media/user/서도현7/TB_SCI/s300/tutr/s300_tutr_cx.py",
+   "md5": "ff0724f3ffee196e744c90574db3f450",
+   "backup_before_tailw": "/media/user/서도현7/TB_SCI/s300/tutr/s300_tutr_cx.py.bak_tailw_20261206"
+  },
+  "launch": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/run_ds_lr.sh <ds> lr3e4_r4 --lr 0.0003   (꼬리 가중 옵션 없음)",
+  "train_and_dump": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/run_ds_lr.sh",
+  "dump": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/dump_ds3.py (SPLIT=val 이면 val, 기본 test)",
+  "select_m": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/msel.py <ds> name=<val_traj>=<test_traj> ...",
+  "final_4metric_table": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/final4.py out.json <ds>=<test_traj>=<m> ...",
+  "tail_collision_check": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/tailcol.py",
+  "python": "/home/user/anaconda3/envs/QCNet/bin/python",
+  "gpu": "run_with_ledger.sh 경유 (체인 내부)",
+  "note": "ours_v1 가중치는 --cx_tailw 추가 이전 학습기로 학습. 이후 추가된 --cx_tailw 는 기본 꺼짐이고 꺼지면 기존 회귀 줄(else 분기)을 그대로 탐. trainer md5 는 현재 파일 값",
+  "runner_1round": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/run_1r.sh"
+ },
+ "runs": {
+  "lis_multi": {
+   "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100",
+   "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/r1/ckpt/best.pth",
+   "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+   "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+   "m": 2
+  },
+  "lis_ny": {
+   "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4_1r100",
+   "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4_1r100/r1/ckpt/best.pth",
+   "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+   "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+   "m": 4
+  },
+  "ind_dyn": {
+   "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4_1r100",
+   "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4_1r100/r1/ckpt/best.pth",
+   "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+   "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+   "m": 4
+  }
+ },
+ "test_results": {
+  "note": "test, 새 융합 규칙, ours = +재정렬, 시드 1",
+  "lis_multi": {
+   "minADE5": 0.7923,
+   "top1": 4.16,
+   "colI": 42,
+   "colII": 267
+  },
+  "lis_ny": {
+   "minADE5": 1.0865,
+   "top1": 3.78,
+   "colI": 0,
+   "colII": 37
+  },
+  "ind_dyn": {
+   "minADE5": 1.9648,
+   "top1": 10.118,
+   "colI": 281,
+   "colII": 1860
+  }
+ },
+ "not_ours_v1_tried": {
+  "tail_weight_tw": {
+   "what": "아이디어 6: 회귀 손실 표본 가중 w ∝ r^γ (--cx_tailw γ), 실행 이름 ours_cx_lr3e4_tw05/10/20",
+   "launch": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/run_tailw.sh <ds>",
+   "runs": {
+    "lis_ny/gamma0.5": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05",
+     "status": "완료",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/cx_tailw.log",
+     "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r3/ckpt/best.pth",
+     "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r3/ckpt/best_lora.pt",
+     "final_round_epoch": [
+      3,
+      19
+     ],
+     "val_cx_r_(val)": 1.1752,
+     "val_cx_r_top1_(val)": 4.335,
+     "round_ckpts": {
+      "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r1/ckpt/best.pth",
+      "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r2/ckpt/best.pth",
+      "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r3/ckpt/best.pth"
+     },
+     "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/test_dump/cx_lr3e4_tw05_test_traj.npz",
+     "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/val_dump2/cx_lr3e4_tw05_val_traj.npz",
+     "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw05/r3/argv.json"
+    },
+    "lis_ny/gamma1.0": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10",
+     "status": "완료",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/cx_tailw.log",
+     "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r3/ckpt/best.pth",
+     "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r3/ckpt/best_lora.pt",
+     "final_round_epoch": [
+      3,
+      13
+     ],
+     "val_cx_r_(val)": 1.183,
+     "val_cx_r_top1_(val)": 4.325,
+     "round_ckpts": {
+      "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r1/ckpt/best.pth",
+      "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r2/ckpt/best.pth",
+      "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r3/ckpt/best.pth"
+     },
+     "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/test_dump/cx_lr3e4_tw10_test_traj.npz",
+     "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/val_dump2/cx_lr3e4_tw10_val_traj.npz",
+     "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw10/r3/argv.json"
+    },
+    "lis_ny/gamma2.0": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20",
+     "status": "완료",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/cx_tailw.log",
+     "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r3/ckpt/best.pth",
+     "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r3/ckpt/best_lora.pt",
+     "final_round_epoch": [
+      3,
+      24
+     ],
+     "val_cx_r_(val)": 1.202,
+     "val_cx_r_top1_(val)": 4.046,
+     "round_ckpts": {
+      "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r1/ckpt/best.pth",
+      "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r2/ckpt/best.pth",
+      "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r3/ckpt/best.pth"
+     },
+     "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/test_dump/cx_lr3e4_tw20_test_traj.npz",
+     "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/val_dump2/cx_lr3e4_tw20_val_traj.npz",
+     "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_tw20/r3/argv.json"
+    },
+    "lis_multi/gamma0.5": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw05",
+     "status": "중단 (사용자 지시 12-06, 완료 라운드 전까지 존재: ['r1', 'r2'])",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/cx_tailw.log"
+    },
+    "lis_multi/gamma1.0": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10",
+     "status": "완료",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/cx_tailw.log",
+     "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r3/ckpt/best.pth",
+     "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r3/ckpt/best_lora.pt",
+     "final_round_epoch": [
+      3,
+      1
+     ],
+     "val_cx_r_(val)": 0.7933,
+     "val_cx_r_top1_(val)": 4.287,
+     "round_ckpts": {
+      "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r1/ckpt/best.pth",
+      "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r2/ckpt/best.pth",
+      "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r3/ckpt/best.pth"
+     },
+     "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/test_dump/cx_lr3e4_tw10_test_traj.npz",
+     "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/val_dump2/cx_lr3e4_tw10_val_traj.npz",
+     "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_tw10/r3/argv.json"
+    },
+    "lis_multi/gamma2.0": {
+     "status": "미실행 (12-06 21:4x 사용자 지시로 중단 전 시작 안 함)"
+    },
+    "ind_dyn/gamma0.5": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw05",
+     "status": "중단 (사용자 지시 12-06, 완료 라운드 전까지 존재: ['r1'])",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/cx_tailw.log"
+    },
+    "ind_dyn/gamma1.0": {
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10",
+     "status": "완료",
+     "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/cx_tailw.log",
+     "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r3/ckpt/best.pth",
+     "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r3/ckpt/best_lora.pt",
+     "final_round_epoch": [
+      3,
+      29
+     ],
+     "val_cx_r_(val)": 2.3314,
+     "val_cx_r_top1_(val)": 11.659,
+     "round_ckpts": {
+      "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r1/ckpt/best.pth",
+      "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r2/ckpt/best.pth",
+      "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r3/ckpt/best.pth"
+     },
+     "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/test_dump/cx_lr3e4_tw10_test_traj.npz",
+     "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/val_dump2/cx_lr3e4_tw10_val_traj.npz",
+     "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_tw10/r3/argv.json"
+    },
+    "ind_dyn/gamma2.0": {
+     "status": "미실행 (12-06 21:4x 사용자 지시로 중단 전 시작 안 함)"
+    }
+   },
+   "test": {
+    "lis_ny": {
+     "note": "test, m 은 val 선택",
+     "gamma0.5": {
+      "m": 5,
+      "minADE@5": 1.1149,
+      "Top1%": 3.99
+     },
+     "gamma1.0": {
+      "m": 5,
+      "minADE@5": 1.1429,
+      "Top1%": 3.99
+     },
+     "gamma2.0": {
+      "m": 3,
+      "minADE@5": 1.1399,
+      "Top1%": 3.838
+     }
+    },
+    "lis_multi": "γ1.0 덤프만 있음, test 미평가",
+    "ind_dyn": "γ1.0 덤프만 있음, test 미평가"
+   },
+   "verdict_lis_ny_test": "세 γ 모두 minADE@5 가 ours_v1 보다 나쁨(1.1149~1.1429 vs 1.0902)",
+   "stopped": "2026-12-06 21:4x 사용자 지시로 lis_multi gamma0.5(r2 데이터 단계)·ind_dyn gamma0.5(r1 학습) 중단, gamma2.0 두 곳 미시작. GPU 원장 잔여 예약 없음 확인"
+  }
+ },
+ "result_files": {
+  "final4_lis_ny": "/media/user/서도현7/TB_SCI/s300/analysis_20261206/final4_lis_ny_20261206.json",
+  "final4_lisss_ind": "/media/user/서도현7/TB_SCI/s300/analysis_20261206/final4_lisss_ind_20261206.json",
+  "tail_collision": "/media/user/서도현7/TB_SCI/s300/analysis_20261206/tailcol_test_20261206.json",
+  "writeup_md": "/media/user/서도현7/TB_SCI/PLAN_teacher_student_20261206.md (결과 정리 절)",
+  "issues_md": "/media/user/서도현7/TB_SCI/ISSUES_complement_expert.md",
+  "ours_cells_table": "/media/user/서도현7/TB_SCI/s300/port_eval/RESULTS_port_3bb_test_20261207.md"
+ },
+ "previous_3round": {
+  "defined": "2026-12-06 사용자 지시: test 성능이 가장 좋은 판을 ours_v1 로 한다 → 실행 이름 ours_cx_lr3e4_r4 (+ val 선택 칸 수 + 집합 보존 재정렬)",
+  "method": {
+   "theta0": "Vanilla best epoch 0~199 (고정)",
+   "expert": "LoRA r4 alpha2, 학습률 3e-4 (--o13_lr 0.0003), 1라운드 × 100 epoch (--epochs 100, 코드 기본값), best = val r 최소",
+   "mining": "θ0 로 융합 오차 r 상위 1% 장면 1회 채굴 → GAL 생성기 증강, r 기준 재표집",
+   "loss": "regC: 회귀=정답 최근접 앵커(--cx_reg closest), 점수 라벨에 칸 앵커 beta 0.5 혼합(--cx_beta 0.5, --cx_g0 base), 손해 항 lamL 1.0. 꼬리 가중 없음",
+   "fusion": "fuse_seq(칸별 순차 새로움 조건, FUSE_RULE=seq). m 은 val minADE@5 로 선택: LIS-ss 2 · LIS-NY 4 · inD 4",
+   "postprocess": "집합 보존 재정렬 (minADE@5·Top1% 불변, Col-I 비증가)"
+  },
+  "runs": {
+   "lis_multi": {
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4",
+    "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/cx_lr3e4.log",
+    "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r3/ckpt/best.pth",
+    "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r3/ckpt/best_lora.pt",
+    "final_round_epoch": [
+     3,
+     0
+    ],
+    "val_cx_r_(val)": 0.7872,
+    "round_ckpts": {
+     "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r1/ckpt/best.pth",
+     "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r2/ckpt/best.pth",
+     "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r3/ckpt/best.pth"
+    },
+    "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/test_dump/cx_lr3e4_r4_test_traj.npz",
+    "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/val_dump2/cx_lr3e4_r4_val_traj.npz",
+    "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4/r3/argv.json",
+    "m_expert_slots_(val 선택)": 2
+   },
+   "lis_ny": {
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4",
+    "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/cx_lr_grid.log",
+    "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r3/ckpt/best.pth",
+    "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r3/ckpt/best_lora.pt",
+    "final_round_epoch": [
+     3,
+     18
+    ],
+    "val_cx_r_(val)": 1.1635,
+    "round_ckpts": {
+     "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r1/ckpt/best.pth",
+     "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r2/ckpt/best.pth",
+     "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r3/ckpt/best.pth"
+    },
+    "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/test_dump/cx_lr3e4_r4_test_traj.npz",
+    "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/val_dump2/cx_lr3e4_r4_val_traj.npz",
+    "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e4_r4/r3/argv.json",
+    "m_expert_slots_(val 선택)": 4
+   },
+   "ind_dyn": {
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4",
+    "log": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/cx_lr3e4.log",
+    "final_ckpt_merged": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r3/ckpt/best.pth",
+    "final_lora": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r3/ckpt/best_lora.pt",
+    "final_round_epoch": [
+     3,
+     33
+    ],
+    "val_cx_r_(val)": 2.2459,
+    "round_ckpts": {
+     "r1": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r1/ckpt/best.pth",
+     "r2": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r2/ckpt/best.pth",
+     "r3": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r3/ckpt/best.pth"
+    },
+    "test_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/test_dump/cx_lr3e4_r4_test_traj.npz",
+    "val_traj_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/val_dump2/cx_lr3e4_r4_val_traj.npz",
+    "argv": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e4_r4/r3/argv.json",
+    "m_expert_slots_(val 선택)": 2
+   }
+  },
+  "test_results": {
+   "note": "TUTR test. minADE@5·Top1% 는 동적 표본, Col 은 충돌 차량 수. 재정렬 후 값이 ours_v1 최종",
+   "lis_multi": {
+    "N": 18637,
+    "minADE@5": 0.8095,
+    "Top1%": 4.515,
+    "ColI_raw": 398,
+    "ColII_raw": 341,
+    "ColI": 50,
+    "ColII": 269
+   },
+   "lis_ny": {
+    "N": 3133,
+    "minADE@5": 1.0902,
+    "Top1%": 3.895,
+    "ColI_raw": 10,
+    "ColII_raw": 41,
+    "ColI": 0,
+    "ColII": 37
+   },
+   "ind_dyn": {
+    "N": 11253,
+    "minADE@5": 2.0048,
+    "Top1%": 10.591,
+    "ColI_raw": 2135,
+    "ColII_raw": 2212,
+    "ColI": 309,
+    "ColII": 1915
+   },
+   "baselines_test": {
+    "GAL": {
+     "lis_multi": [
+      0.8229,
+      4.376,
+      400,
+      352
+     ],
+     "lis_ny": [
+      1.0228,
+      4.25,
+      38,
+      37
+     ],
+     "ind_dyn": [
+      2.0724,
+      10.125,
+      2094,
+      2307
+     ]
+    },
+    "FEND": {
+     "lis_multi": [
+      0.815,
+      4.763,
+      374,
+      328
+     ],
+     "lis_ny": [
+      1.3717,
+      6.479,
+      10,
+      41
+     ],
+     "ind_dyn": [
+      2.097,
+      11.091,
+      2010,
+      2206
+     ]
+    },
+    "Vanilla": {
+     "lis_multi": [
+      0.8335,
+      5.002,
+      398,
+      341
+     ],
+     "lis_ny": [
+      1.3717,
+      6.479,
+      10,
+      41
+     ],
+     "ind_dyn": [
+      2.2392,
+      12.346,
+      2135,
+      2212
+     ]
+    },
+    "order": "[minADE@5, Top1%, Col-I, Col-II] (재정렬 전)"
+   }
+  }
+ },
+ "ours_cells": {
+  "registered": "2026-12-08 사용자 지시: 9칸(TUTR·QCNet·RHP × inD·LIS-ss·LIS-NY)마다 Vanilla·FEND·GAL 대비 성능 우수 판을 ours 로 등록",
+  "selection_rule": "test 4지표(minADE@5·Top1%·Col-I·Col-II, ours Col=재정렬 후) 중 세 비교법보다 모두 좋은 지표 수(비교법 Col=원출력) 최다 → 동점이면 비교법도 재정렬했을 때 수 → minADE@5",
+  "caveat": "lr·LoRA 위치를 test 로 고름(선택 편향), 시드 1. m 은 val minADE@5 로 선택. QCNet ckpt = θ0 병합 위 LoRA 상태(round_best.json 의 best_lora_state)",
+  "cells": {
+   "tutr": {
+    "ind_dyn": {
+     "arm": "ours_cx_lr3e3_m4seq_1r100",
+     "setting": "LoRA r4 α2 전체, lr 3e-3, 1R×100, fuse_seq",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/r1/ckpt/best.pth",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_tutr_ind_dyn_lr3e3m4_1r.json",
+     "best_epoch_val_r": 81,
+     "m": 4,
+     "test": {
+      "minADE5": 1.8978,
+      "top1": 9.822,
+      "colI_reorder": 206,
+      "colII_reorder": 1850
+     },
+     "wins_vs_baselines": "원출력 4/4, 비교법 재정렬 3/4"
+    },
+    "lis_multi": {
+     "arm": "ours_cx_lr3e4_r4_1r100",
+     "setting": "LoRA r4 α2 전체, lr 3e-4, 1R×100, fuse_seq (기존 ours_v1 판)",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/r1/ckpt/best.pth",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_tutr_lis_multi_v1.json",
+     "best_epoch_val_r": 83,
+     "m": 2,
+     "test": {
+      "minADE5": 0.7923,
+      "top1": 4.16,
+      "colI_reorder": 42,
+      "colII_reorder": 267
+     },
+     "wins_vs_baselines": "원출력 4/4, 비교법 재정렬 3/4"
+    },
+    "lis_ny": {
+     "arm": "ours_cx_lr3e3_m4seq_1r100",
+     "setting": "LoRA r4 α2 전체, lr 3e-3, 1R×100, fuse_seq",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/r1/ckpt/best.pth",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_tutr_lis_ny_lr3e3m4_1r.json",
+     "best_epoch_val_r": 73,
+     "m": 4,
+     "test": {
+      "minADE5": 1.0022,
+      "top1": 3.72,
+      "colI_reorder": 0,
+      "colII_reorder": 37
+     },
+     "wins_vs_baselines": "원출력 3/4, 비교법 재정렬 2/4"
+    }
+   },
+   "qcnet": {
+    "ind_dyn": {
+     "arm": "ours_cx1r_lr3e3",
+     "setting": "LoRA r4 α2 encoder+decoder, lr 3e-3, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3/r1/train/lora_states/ep092.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_qcnet_ind_dyn_lr3e3.json",
+     "best_epoch_val_r": 92,
+     "m": 4,
+     "test": {
+      "minADE5": 1.2627,
+      "top1": 7.498,
+      "colI_reorder": 172,
+      "colII_reorder": 1402
+     },
+     "wins_vs_baselines": "원출력 4/4, 비교법 재정렬 3/4"
+    },
+    "lis_multi": {
+     "arm": "ours_cx1r_lr3e3",
+     "setting": "LoRA r4 α2 encoder+decoder, lr 3e-3, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3/r1/train/lora_states/ep064.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_lr3e3_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_lr3e3_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_qcnet_lis_multi_lr3e3.json",
+     "best_epoch_val_r": 64,
+     "m": 1,
+     "test": {
+      "minADE5": 0.449,
+      "top1": 2.809,
+      "colI_reorder": 32,
+      "colII_reorder": 204
+     },
+     "wins_vs_baselines": "원출력 4/4, 비교법 재정렬 3/4"
+    },
+    "lis_ny": {
+     "arm": "ours_cx1r_lr1e3dec",
+     "setting": "LoRA r4 α2 decoder 만(--vc_lora_parts=decoder), lr 1e-3, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3dec",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3dec/r1/train/lora_states/ep008.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_lr1e3dec_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_lr1e3dec_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_qcnet_lis_ny_lr1e3dec.json",
+     "best_epoch_val_r": 8,
+     "m": 1,
+     "test": {
+      "minADE5": 0.5279,
+      "top1": 2.572,
+      "colI_reorder": 0,
+      "colII_reorder": 19
+     },
+     "wins_vs_baselines": "원출력 3/4, 비교법 재정렬 2/4"
+    }
+   },
+   "rhp": {
+    "ind_dyn": {
+     "arm": "cx1rlr3e3gda",
+     "setting": "LoRA r4 α2 gda 만(--v7_lora_parts gda), lr 3e-3, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gda",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gda/r1/ckpt/best_lora.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gda_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gda_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_rhp_ind_dyn_lr3e3gda.json",
+     "best_epoch_val_r": 37,
+     "m": 1,
+     "test": {
+      "minADE5": 1.3557,
+      "top1": 7.009,
+      "colI_reorder": 128,
+      "colII_reorder": 1499
+     },
+     "wins_vs_baselines": "원출력 3/4, 비교법 재정렬 1/4"
+    },
+    "lis_multi": {
+     "arm": "cx1r",
+     "setting": "LoRA r4 α2 g+f+gda, lr 1e-4, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1r",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1r/r1/ckpt/best_lora.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_rhp_lis_multi.json",
+     "best_epoch_val_r": 2,
+     "m": 1,
+     "test": {
+      "minADE5": 0.6332,
+      "top1": 3.346,
+      "colI_reorder": 16,
+      "colII_reorder": 170
+     },
+     "wins_vs_baselines": "원출력 4/4, 비교법 재정렬 2/4"
+    },
+    "lis_ny": {
+     "arm": "cx1r",
+     "setting": "LoRA r4 α2 g+f+gda, lr 1e-4, 1R×100",
+     "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1r",
+     "ckpt": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1r/r1/ckpt/best_lora.pt",
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_test_traj.npz",
+     "eval_json": "/media/user/서도현7/TB_SCI/s300/port_eval/out/final_rhp_lis_ny.json",
+     "best_epoch_val_r": 9,
+     "m": 1,
+     "test": {
+      "minADE5": 0.7895,
+      "top1": 3.523,
+      "colI_reorder": 4,
+      "colII_reorder": 21
+     },
+     "wins_vs_baselines": "원출력 2/4, 비교법 재정렬 1/4"
+    }
+   }
+  }
+ },
+ "ablation_runs": {
+  "updated": "2026-12-18 03:11",
+  "note": "ablation study runs (2026-12-10/11). Not ours cells: the registered ours cells stay in ours_cells. Seed 2024, one round x 100 epochs. Made by s300/analysis_ablation_20261210/mk_index.py",
+  "results_file": "/media/user/서도현7/TB_SCI/s300/analysis_ablation_20261210/ablation_results.json",
+  "runs": {
+   "tutr/ind_dyn/plain_1r": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "plain expert (own error, no harm term), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100/val_dump2/ex1r_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100/test_dump/ex1r_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/plain_1r": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "plain expert (own error, no harm term), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2, lr 3e-4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_expert_1r100",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_expert_1r100/val_dump2/ex1r_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_expert_1r100/test_dump/ex1r_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/plain_1r": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "plain expert (own error, no harm term), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_expert_1r100",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_expert_1r100/val_dump2/ex1r_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_expert_1r100/test_dump/ex1r_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/rank16": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, LoRA rank 16 (alpha 8)",
+    "setting": "same as the registered cell except rank",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100_r16",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100_r16/val_dump2/cx_lr3e3_m4seq_1r100_r16_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100_r16/test_dump/cx_lr3e3_m4seq_1r100_r16_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/rank16": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, LoRA rank 16 (alpha 8)",
+    "setting": "same as the registered cell except rank",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_1r100_r16",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_1r100_r16/val_dump2/cx_lr3e4_1r100_r16_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_1r100_r16/test_dump/cx_lr3e4_1r100_r16_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/rank16": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, LoRA rank 16 (alpha 8)",
+    "setting": "same as the registered cell except rank",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100_r16",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100_r16/val_dump2/cx_lr3e3_m4seq_1r100_r16_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100_r16/test_dump/cx_lr3e3_m4seq_1r100_r16_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/plain_1r": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "plain expert (rhp_v7_train_cx.py --cx 0), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 gda only, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/ex1rlr3e3gda/r1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ex1rlr3e3gda_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ex1rlr3e3gda_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/plain_1r": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "plain expert (rhp_v7_train_cx.py --cx 0), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 g+f+gda, lr 1e-4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/ex1r/r1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ex1r_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ex1r_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/plain_1r": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "plain expert (rhp_v7_train_cx.py --cx 0), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 g+f+gda, lr 1e-4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/ex1r/r1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ex1r_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ex1r_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/plain_1r": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "plain expert (qcnet_s300_trainer, no --cx_*), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 all, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_ex1r_lr3e3",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_ex1r_lr3e3_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_ex1r_lr3e3_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/plain_1r": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "plain expert (qcnet_s300_trainer, no --cx_*), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 all, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_ex1r_lr3e3",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_ex1r_lr3e3_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_ex1r_lr3e3_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/plain_1r": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "plain expert (qcnet_s300_trainer, no --cx_*), 1 round x 100 epochs",
+    "setting": "LoRA r4 a2 decoder only, lr 1e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_ex1r_lr1e3dec",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_ex1r_lr1e3dec_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_ex1r_lr1e3dec_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/fullrank_plain": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "plain expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "all linear, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100_fr128",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100_fr128/val_dump2/ex1rfr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_expert_1r100_fr128/test_dump/ex1rfr_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/fullrank_r": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "all linear, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_ablfr128_m4",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_ablfr128_m4/val_dump2/cx_ablfr128_m4_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_ablfr128_m4/test_dump/cx_ablfr128_m4_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/fullrank_plain": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "plain expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "encoder + decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_ex1r_lr3e3fr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_ex1r_lr3e3fr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_ex1r_lr3e3fr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/fullrank_r": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "encoder + decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3fr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3fr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3fr_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/fullrank_plain": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "plain expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "gda only, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/ex1rlr3e3gdafr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ex1rlr3e3gdafr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ex1rlr3e3gdafr_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/fullrank_r": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, full-rank update (LoRA form, rank 128, alpha 64; same layers and lr as the registered cell), 1 round x 100 epochs",
+    "setting": "gda only, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdafr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/cx1rlr3e3gdafr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/cx1rlr3e3gdafr_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/c2_nh": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nh/val_dump2/cx_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nh/test_dump/cx_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/c2_ns": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ns/val_dump2/cx_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ns/test_dump/cx_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/c2_nr": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nr/val_dump2/cx_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2nr/test_dump/cx_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/c2_ck": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ck/val_dump2/cx_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2ck/test_dump/cx_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/c2_nh": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nh/val_dump2/cx_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nh/test_dump/cx_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/c2_ns": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ns/val_dump2/cx_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ns/test_dump/cx_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/c2_nr": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nr/val_dump2/cx_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2nr/test_dump/cx_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/c2_ck": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ck/val_dump2/cx_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2ck/test_dump/cx_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/c2_nh": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nh/val_dump2/cx_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nh/test_dump/cx_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/c2_ns": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ns/val_dump2/cx_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ns/test_dump/cx_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/c2_nr": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nr/val_dump2/cx_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2nr/test_dump/cx_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/c2_ck": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ck/val_dump2/cx_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2ck/test_dump/cx_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/c2_nh": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/c2_ns": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/c2_nr": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/c2_ck": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/c2_nh": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/c2_ns": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/c2_nr": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/c2_ck": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/c2_nh": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3decnh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/c2_ns": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3decns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/c2_nr": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3decnr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/c2_ck": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_c2ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/c2_nh": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdanh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/c2_ns": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdans",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/c2_nr": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdanr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/c2_ck": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/c2ck_ep003",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/c2_nh": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1rlr1e4allnh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/c2_ns": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1rlr1e4allns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/c2_nr": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1rlr1e4allnr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/c2_ck": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/c2ck_ep000",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/c2_nh": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: harm term off (lambda_H 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1rlr1e4allnh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_c2nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_c2nh_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/c2_ns": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: score-target mixing off (beta 0)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1rlr1e4allns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_c2ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_c2ns_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/c2_nr": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: resampling by the expert's own error instead of r",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1rlr1e4allnr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_c2nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_c2nr_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/c2_ck": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, one component removed: registered run, checkpoint = lowest Val expert minADE5 instead of Val r (dump only, no training)",
+    "setting": "same as the registered cell except this component",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/c2ck_ep000",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_c2ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_c2ck_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/col_co": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2co",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2co/val_dump2/cx_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2co/test_dump/cx_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/col_co": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2co",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2co/val_dump2/cx_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2co/test_dump/cx_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/col_co": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2co",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2co/val_dump2/cx_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2co/test_dump/cx_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/col_co": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3co",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/col_co": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3co",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/col_co": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3decco",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/col_co": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdaco",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/col_co": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1rlr1e4allco",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/col_co": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus a collision term in the loss (lambda_C 1, d0 2.5 m, neighbours' ground-truth futures); trainers *_col.py, s300/analysis_col_20261215",
+    "setting": "same as the registered cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1rlr1e4allco",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_c2co_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_c2co_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/ind_dyn/col_cb": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2cb/val_dump2/cx_c2cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_c2cb/test_dump/cx_c2cb_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_multi/col_cb": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2cb/val_dump2/cx_c2cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_c2cb/test_dump/cx_c2cb_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/col_cb": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2cb/val_dump2/cx_c2cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_c2cb/test_dump/cx_c2cb_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/col_cb": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1b25cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_multi/col_cb": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1rlr1e4allcb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/lis_ny/col_cb": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1rlr1e4allcb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/col_cb": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/col_cb": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3cb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/col_cb": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert plus the box-covering collision loss (lambda_C 1, beta 4, eps 0.1, target = neighbours' theta0 top-1; cx_colbox.py, trainers *_col2.py, s300/analysis_col_20261216); NOT in the paper",
+    "setting": "same as the paper-v6 Ours setting of the cell plus the collision term",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3deccb",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_cb_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_cb_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_ck": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (no training: epoch of ours_cx1r_lr3e4 with the lowest Val expert minADE5, merged); retraining stopped by the user 2026-12-16 15:04 and resumed on request 22:16, all arms finished 2026-12-17 03:13; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4ck",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4ck_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4ck_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_nh": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (harm term removed); retraining stopped by the user 2026-12-16 15:04 and resumed on request 22:16, all arms finished 2026-12-17 03:13; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4nh",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4nh_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4nh_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_ns": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (score mixing removed); retraining stopped by the user 2026-12-16 15:04 and resumed on request 22:16, all arms finished 2026-12-17 03:13; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4ns",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4ns_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4ns_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_nr": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (re-sampling by r removed); retraining stopped by the user 2026-12-16 15:04 and resumed on request 22:16, all arms finished 2026-12-17 03:13; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4nr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4nr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4nr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_plain": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (plain low-rank expert, own error); finished 2026-12-17; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_ex1r_lr3e4",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_ex1r_lr3e4_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_ex1r_lr3e4_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_fr_plain": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (plain full-rank expert, rank 128); finished 2026-12-17; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_ex1r_lr3e4fr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_ex1r_lr3e4fr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_ex1r_lr3e4fr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/lr3e4_fr_r": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "QCNet inD arm at lr 3e-4 (r-driven full-rank expert, rank 128); finished 2026-12-17; numbers in abl_col_abl3e4.json, Tables 7-8 of paper draft v7",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4fr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4fr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4fr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_multi/amend_ne0": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "kind": "baseline AMEND with theta0 excluded from the expert candidates (2026-12-17); experts not retrained; numbers in abl_amend_ne0_qc_saesol.json; paper draft v13 Table 2",
+    "setting": "experts = the epoch >= 1 checkpoint with the lowest Val minADE5 of the existing runs amend/expert0-2 (epochs 1, 7, 17); router retrained 100 epochs",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend_ne0",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend_ne0/amend_test_traj.npz",
+    "status": "no dump yet"
+   },
+   "qcnet/lis_ny/ny3e3_plain": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "plain expert (own error), low rank; 1 round x 100 epochs (2026-12-17); numbers in abl_table_ny3e3.json",
+    "setting": "LoRA r4 a2, decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_ex1r_lr3e3dec",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_ex1r_lr3e3dec_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_ex1r_lr3e3dec_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/ny3e3_fr_plain": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "plain expert (own error), full rank; 1 round x 100 epochs (2026-12-17); numbers in abl_table_ny3e3.json",
+    "setting": "rank 128, alpha 64, decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_ex1r_lr3e3decfr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_ex1r_lr3e3decfr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_ex1r_lr3e3decfr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/ny3e3_fr_r": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "r-driven expert, full rank (chain s300_cx1r_frdec_chain.sh); 1 round x 100 epochs (2026-12-17); numbers in abl_table_ny3e3.json",
+    "setting": "rank 128, alpha 64, decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr3e3decfr",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_lr3e3decfr_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_lr3e3decfr_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/lis_ny/ny3e3_ours": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "kind": "full method run compared in abl_table_ny3e3.json (existing run); 1 round x 100 epochs (2026-12-17); numbers in abl_table_ny3e3.json",
+    "setting": "LoRA r4 a2, decoder, lr 3e-3",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr3e3dec",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_lr3e3dec_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_lr3e3dec_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/fend_ne0": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "baseline FEND retrained with theta0 excluded from the checkpoint candidates of cycle 1 (2026-12-17); paper draft v11 Table 2; numbers in abl_ne0_metrics.json",
+    "setting": "same as the FEND run except RHP_E0=0 in cycle 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/fend_ne0",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/fend_ne0_test_traj.npz",
+    "status": "no dump yet"
+   },
+   "qcnet/ind_dyn/tune_lr3e4": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-4, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e4",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e4_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e4_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, all layers",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dc": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dc",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dc_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dc_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr3e3dc": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, decoder only",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3dc",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3dc_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3dc_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3r1": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3r1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3r1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3r1_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr3e3r1": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3r1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3r1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3r1_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dck8": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, rank 8 alpha 4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dck8",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dck8_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dck8_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dck16": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, rank 16 alpha 8",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dck16",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dck16_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dck16_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dca4": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, alpha 4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dca4",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dca4_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dca4_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dcb25": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, beta 0.25",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dcb25",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dcb25_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dcb25_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dcb75": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, beta 0.75",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dcb75",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dcb75_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dcb75_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dcl05": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, lambda_H 0.5",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dcl05",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dcl05_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dcl05_test_traj.npz",
+    "status": "done"
+   },
+   "qcnet/ind_dyn/tune_lr1e3dcl2": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, decoder only, lambda_H 2",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr1e3dcl2",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr1e3dcl2_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr1e3dcl2_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr1e3gdar1": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, gda, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr1e3gdar1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr1e3gdar1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr1e3gdar1_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr1e3allr1": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 1e-3, all, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr1e3allr1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr1e3allr1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr1e3allr1_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3allr1": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, all, rho 1",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3allr1",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3allr1_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3allr1_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1k8": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, rank 8 alpha 4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1k8",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1k8_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1k8_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1k16": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, rank 16 alpha 8",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1k16",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1k16_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1k16_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1a4": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, alpha 4",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1a4",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1a4_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1a4_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1b25": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, beta 0.25",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1b25",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1b25_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1b25_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1b75": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, beta 0.75",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1b75",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1b75_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1b75_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1l05": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, lambda_H 0.5",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1l05",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1l05_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1l05_test_traj.npz",
+    "status": "done"
+   },
+   "rhp/ind_dyn/tune_lr3e3gdar1l2": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "kind": "r-driven low-rank expert, setting variant for the inD tuning (paper draft v6 uses qcnet lr3e4 and rhp lr3e3gdar1b25, chosen on Test by the user's request, 2026-12-16)",
+    "setting": "lr 3e-3, gda, rho 1, lambda_H 2",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gdar1l2",
+    "run_dir_exists": true,
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1l2_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1l2_test_traj.npz",
+    "status": "done"
+   },
+   "tutr/lis_ny/peft/adapter_16_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 16, lr 0.003, 25440 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_16_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/adapter_1_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 1, lr 0.003, 2310 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_1_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/adapter_4_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 4, lr 0.003, 6936 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_4_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/adapter_64_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 64, lr 0.003, 99456 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_64_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/adapter_8_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 8, lr 0.0003, 13104 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_8_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/adapter_8_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 8, lr 0.001, 13104 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_8_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/adapter_8_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): adapter",
+    "setting": "size 8, lr 0.003, 13104 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/adapter_8_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/fine_tune_1_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): fine_tune",
+    "setting": "size 1, lr 0.0003, 451389 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/fine_tune_1_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/fine_tune_1_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): fine_tune",
+    "setting": "size 1, lr 0.001, 451389 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/fine_tune_1_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/fine_tune_1_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): fine_tune",
+    "setting": "size 1, lr 0.003, 451389 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/fine_tune_1_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/lora_16_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 16, lr 0.003, 103041 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_16_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/lora_1_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 1, lr 0.003, 6561 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_1_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/lora_2_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 2, lr 0.003, 12993 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_2_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/lora_4_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 4, lr 0.0003, 25857 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_4_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/lora_4_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 4, lr 0.001, 25857 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_4_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/lora_4_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 4, lr 0.003, 25857 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_4_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/lora_8_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): lora",
+    "setting": "size 8, lr 0.003, 51585 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/lora_8_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_16_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 16, lr 0.0003, 2048 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_16_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_16_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 16, lr 0.001, 2048 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_16_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_16_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 16, lr 0.003, 2048 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_16_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_32_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 32, lr 0.0003, 4096 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_32_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_4_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 4, lr 0.0003, 512 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_4_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_64_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 64, lr 0.0003, 8192 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_64_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_embed_8_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_embed",
+    "setting": "size 8, lr 0.0003, 1024 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_embed_8_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_16_lr0.0003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 16, lr 0.0003, 4096 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_16_lr0.0003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_16_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 16, lr 0.001, 4096 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_16_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_16_lr0.003": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 16, lr 0.003, 4096 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_16_lr0.003",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val only, no Test dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_32_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 32, lr 0.001, 8192 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_32_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_4_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 4, lr 0.001, 1024 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_4_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_64_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 64, lr 0.001, 16384 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_64_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   },
+   "tutr/lis_ny/peft/prefix_layer_8_lr0.001": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "kind": "PEFT comparison (LoRA Fig. 2 design, r-driven, 1 round x 100 epochs): prefix_layer",
+    "setting": "size 8, lr 0.001, 2048 trainable parameters",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/peft/prefix_layer_8_lr0.001",
+    "run_dir_exists": true,
+    "val_traj": null,
+    "test_traj": null,
+    "status": "done (Val and Test dump in <run>/dump)"
+   }
+  }
+ },
+ "amend_runs": {
+  "updated": "2026-12-18 03:11",
+  "note": "AMEND (arXiv:2402.08698v2) re-implemented, no official code. 3 experts, alpha 0.5, from theta0, 100 epochs, seed 2024, K-means on the backbone encoder latent, router = encoder + FC(232). Expert / router checkpoints by Val (dyn), epoch 0 included. Code: s300/{tutr,rhp,qcnet}/amend, s300/amend_compose.py. tutr/ind_dyn first run (val over all rows) kept as amend_allval_1213.",
+  "runs": {
+   "tutr/ind_dyn": {
+    "backbone": "tutr",
+    "ds": "ind_dyn",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/amend/amend_test.json",
+    "status": "done"
+   },
+   "tutr/lis_multi": {
+    "backbone": "tutr",
+    "ds": "lis_multi",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/amend/amend_test.json",
+    "status": "done"
+   },
+   "tutr/lis_ny": {
+    "backbone": "tutr",
+    "ds": "lis_ny",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/amend/amend_test.json",
+    "status": "done"
+   },
+   "qcnet/ind_dyn": {
+    "backbone": "qcnet",
+    "ds": "ind_dyn",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/amend/amend_test.json",
+    "status": "done"
+   },
+   "qcnet/lis_multi": {
+    "backbone": "qcnet",
+    "ds": "lis_multi",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/amend/amend_test.json",
+    "status": "done"
+   },
+   "qcnet/lis_ny": {
+    "backbone": "qcnet",
+    "ds": "lis_ny",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/amend/amend_test.json",
+    "status": "done"
+   },
+   "rhp/ind_dyn": {
+    "backbone": "rhp",
+    "ds": "ind_dyn",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/amend/amend_test.json",
+    "status": "done"
+   },
+   "rhp/lis_multi": {
+    "backbone": "rhp",
+    "ds": "lis_multi",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/amend/amend_test.json",
+    "status": "done"
+   },
+   "rhp/lis_ny": {
+    "backbone": "rhp",
+    "ds": "lis_ny",
+    "run_dir": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend",
+    "run_dir_exists": true,
+    "router_choice": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend/router_choice.npz",
+    "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend/amend_val_traj.npz",
+    "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend/amend_test_traj.npz",
+    "val_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend/amend_val.json",
+    "test_json": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/amend/amend_test.json",
+    "status": "done"
+   }
+  }
+ },
+ "paper_v5": {
+  "registered": "2026-12-18",
+  "paper": "IJAT_TB_SCI_draft_v5.docx, Table 2 (LoCE rows)",
+  "note": "The runs and slot numbers that the paper reports. ours_cells (2026-12-08) differs in four cells (QCNet inD and RHP Saesol: other m; QCNet Saesol and RHP inD: other run) and is kept as history. The entry code (top level) is TUTR only and its md5 values are those of the 12-06 20:25 backups; the files of this entry are the current ones.",
+  "method": {
+   "theta0": "Vanilla, best Val epoch 0-199, fixed",
+   "expert": "low-rank update, rank 4, scale 2, one round x 100 epochs, checkpoint = smallest Val mean fused error r (epoch 0 included)",
+   "data": "Init + regenerated tail scenes (top 1% of the mining pool by the error of theta0, six generations per scene, GAL generator)",
+   "loss": "backbone regression + cross-entropy with mixed score target (beta 0.5) + harm term (lambda_H 1; 0.5 for RHP inD)",
+   "fusion": "fuse_seq, m selected by Val Top1% (ties -> smaller m). No reordering, no collision condition"
+  },
+  "check": "s300/analysis_ablation_20261210/abl_paper_v5_table2_check.json: 72 numbers (Vanilla and LoCE, nine cells, four metrics) and nine m equal the paper to three decimals",
+  "cells": {
+   "tutr": {
+    "ind_dyn": {
+     "m": 4,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+     "test": {
+      "top1": 9.82203916726121,
+      "FPR5": 34.50482195845697,
+      "VaR99.9": 11.654811973095812,
+      "minADE5": 1.8978021183472835
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": true
+    },
+    "lis_multi": {
+     "m": 2,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+     "test": {
+      "top1": 4.160495545031436,
+      "FPR5": 6.090035949991952,
+      "VaR99.9": 5.071603977002667,
+      "minADE5": 0.7923414190849699
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": true
+    },
+    "lis_ny": {
+     "m": 4,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+     "test": {
+      "top1": 3.7197868893859587,
+      "FPR5": 4.979253112033195,
+      "VaR99.9": 4.5270632230973655,
+      "minADE5": 1.0021729575728489
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": true
+    }
+   },
+   "qcnet": {
+    "ind_dyn": {
+     "m": 2,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3_test_traj.npz",
+     "test": {
+      "top1": 7.465478434915495,
+      "FPR5": 19.788575667655785,
+      "VaR99.9": 9.956795801837107,
+      "minADE5": 1.2657282505660037
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": false
+    },
+    "lis_multi": {
+     "m": 3,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_lr1e3_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_lr1e3_test_traj.npz",
+     "test": {
+      "top1": 2.7541311067645657,
+      "FPR5": 0.8853356226860546,
+      "VaR99.9": 3.5741443359625023,
+      "minADE5": 0.45565849067406955
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": false
+    },
+    "lis_ny": {
+     "m": 1,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_lr1e3dec_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_lr1e3dec_test_traj.npz",
+     "test": {
+      "top1": 2.571650774835494,
+      "FPR5": 0.8617938078518992,
+      "VaR99.9": 3.365597623856656,
+      "minADE5": 0.5278789140590706
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": true
+    }
+   },
+   "rhp": {
+    "ind_dyn": {
+     "m": 2,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1l05_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1l05_test_traj.npz",
+     "test": {
+      "top1": 6.90406719025894,
+      "FPR5": 20.530415430267063,
+      "VaR99.9": 9.049060692039523,
+      "minADE5": 1.3594170445134537
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": false
+    },
+    "lis_multi": {
+     "m": 4,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_test_traj.npz",
+     "test": {
+      "top1": 3.3803521604869853,
+      "FPR5": 2.3769920051510436,
+      "VaR99.9": 4.409659671282728,
+      "minADE5": 0.636136958550446
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": false
+    },
+    "lis_ny": {
+     "m": 1,
+     "val_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_val_traj.npz",
+     "test_traj": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_test_traj.npz",
+     "test": {
+      "top1": 3.5231844021852954,
+      "FPR5": 4.053622725821896,
+      "VaR99.9": 4.642031925993399,
+      "minADE5": 0.7894586825237692
+     },
+     "matches_paper_3dec": true,
+     "same_as_ours_cells": true
+    }
+   }
+  },
+  "code": {
+   "tutr": {
+    "trainer": {
+     "path": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/tutr_cycle_trainer.py",
+     "md5": "dc5f9d7f4d4fae2082a21d0ea820bf7d",
+     "mtime": "2026-12-06 21:57"
+    },
+    "lora": {
+     "path": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/o13_lora.py",
+     "md5": "93761e4e89af133e584de82be30c173a",
+     "mtime": "2026-10-21 23:27"
+    },
+    "cycle": {
+     "path": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/tutr_cycle.py",
+     "md5": "b5292e431e76dfdaea2b843a021a1bce",
+     "mtime": "2026-10-21 23:25"
+    },
+    "resampling": {
+     "path": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/tutr/galtraj_resampling.py",
+     "md5": "2f12a4947892f399a3b622158cda7609",
+     "mtime": "2026-09-23 03:33"
+    },
+    "fusion_lib": {
+     "path": "/media/user/서도현7/TB_SCI/s300/tutr/tutr_cx_lib.py",
+     "md5": "9c1ef7a3fe6bf6b549f45da278c5bf98",
+     "mtime": "2026-12-06 21:57"
+    },
+    "chain": {
+     "path": "/media/user/서도현7/TB_SCI/s300/tutr/s300_tutr_cx.py",
+     "md5": "ea124c0334d71693343d99c244f6214e",
+     "mtime": "2026-12-07 02:44"
+    },
+    "mine": {
+     "path": "/media/user/서도현7/TB_SCI/s300/tutr/cx_mine_tutr.py",
+     "md5": "8ca8c4944961ded3c0b9fa2e1da62e34",
+     "mtime": "2026-12-06 22:03"
+    },
+    "cycle_wrapper": {
+     "path": "/media/user/서도현7/TB_SCI/s300/tutr/cx_run_cycle_tutr.py",
+     "md5": "ad146f09ab87470a5f84b0219dd5fabf",
+     "mtime": "2026-12-06 01:31"
+    },
+    "fuse_and_select_m": {
+     "path": "/media/user/서도현7/TB_SCI/s300/tutr/ours_v1_scripts/msel.py",
+     "md5": "ddd744ec9a55a8d93b355fbf1e6220e3",
+     "mtime": "2026-12-06 22:05"
+    }
+   },
+   "qcnet": {
+    "trainer": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/qcnet_cx_trainer.py",
+     "md5": "e361cf70703b860ef2e4dbbe66b9e2dd",
+     "mtime": "2026-12-07 03:03"
+    },
+    "fusion_lib": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/cx_lib.py",
+     "md5": "6d9218f72eb85771928e90eaf2488657",
+     "mtime": "2026-12-07 09:36"
+    },
+    "chain": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/s300_cx_chain.sh",
+     "md5": "a7cfcdffb064e9b24af11f6866e0898a",
+     "mtime": "2026-12-05 18:53"
+    },
+    "cycle_wrapper": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/cx_run_cycle.py",
+     "md5": "6d53d7cc63db9c8518ae6107d75bb820",
+     "mtime": "2026-12-05 18:50"
+    },
+    "mine": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/cx_step1_predict.py",
+     "md5": "13b80479a69c5d639a5590d72c5f3977",
+     "mtime": "2026-12-05 19:20"
+    },
+    "merge": {
+     "path": "/media/user/서도현7/TB_SCI/s300/qcnet/cx_merge.py",
+     "md5": "2540240f7aa1ccb5ffcdc05abadb0b21",
+     "mtime": "2026-12-07 12:40"
+    }
+   },
+   "rhp": {
+    "trainer": {
+     "path": "/media/user/서도현7/RHP_ours_v7/run/rhp_v7_train_cx.py",
+     "md5": "eed7b9adbc685062422583d6685bc538",
+     "mtime": "2026-12-08 00:28"
+    },
+    "trainer_base": {
+     "path": "/media/user/서도현7/RHP_ours_v7/run/rhp_v7_train.py",
+     "md5": "b8eab920257f5717db76e1a5f8c7f57a",
+     "mtime": "2026-12-03 23:49"
+    },
+    "build_train": {
+     "path": "/media/user/서도현7/RHP_ours_v7/run/gal_build_train.py",
+     "md5": "8b1b0b886f8ae03d0e8a2bd811a27438",
+     "mtime": "2026-10-15 09:02"
+    },
+    "mine": {
+     "path": "/media/user/서도현7/RHP_ours_v7/run/port_step1_mine_cx.py",
+     "md5": "b95b5444a87c273d5a359cf9fc1458e4",
+     "mtime": "2026-12-07 02:55"
+    },
+    "chain": {
+     "path": "/media/user/서도현7/TB_SCI/s300/rhp/s300_rhp_cx1r_chain.sh",
+     "md5": "5a9f0fcc004171cd8218b2c6e711ed7d",
+     "mtime": "2026-12-07 02:54"
+    }
+   },
+   "check": {
+    "table2": {
+     "path": "/media/user/서도현7/TB_SCI/s300/analysis_col_20261216/paper_v5_table2_check.py",
+     "md5": "35b248313d9c3b6062db3e2d264db932",
+     "mtime": "2026-12-18 03:10"
+    }
+   }
+  },
+  "caveat": "File identity with the time of the runs rests on modification times only (no hash was stored at run time). QCNet and RHP code files are listed by the chain scripts; they were not traced command by command."
+ }
+}

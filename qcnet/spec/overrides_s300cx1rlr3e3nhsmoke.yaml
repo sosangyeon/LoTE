@@ -1,0 +1,2 @@
+# (2026-12-14 C2 ablation nh smoke) method.yaml 값 그대로. 바꾼 줄 = arm_suffix 하나.
+arm_suffix: _s300cx1rlr3e3nhsmoke

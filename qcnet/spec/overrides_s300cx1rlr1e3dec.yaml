@@ -1,0 +1,2 @@
+# (2026-12-08 QCNet ours_v1 1R LoRA 부분 시험) method.yaml 값 그대로. 바꾼 줄 = arm_suffix 하나.
+arm_suffix: _s300cx1rlr1e3dec

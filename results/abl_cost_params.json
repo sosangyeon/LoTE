@@ -1,0 +1,1423 @@
+{
+ "summary": {
+  "tutr/ind_dyn": {
+   "theta0": 451389,
+   "FEND": 865477,
+   "GAL": 451389,
+   "AMEND": 1836183,
+   "Ours": 25857,
+   "Ours_run": "ours_cx_lr3e3_m4seq_1r100",
+   "pct_of_theta0": {
+    "FEND": 191.736,
+    "GAL": 100.0,
+    "AMEND": 406.785,
+    "Ours": 5.728
+   }
+  },
+  "tutr/lis_multi": {
+   "theta0": 451389,
+   "FEND": 865477,
+   "GAL": 451389,
+   "AMEND": 1836183,
+   "Ours": 25857,
+   "Ours_run": "ours_cx_lr3e4_r4_1r100",
+   "pct_of_theta0": {
+    "FEND": 191.736,
+    "GAL": 100.0,
+    "AMEND": 406.785,
+    "Ours": 5.728
+   }
+  },
+  "tutr/lis_ny": {
+   "theta0": 451389,
+   "FEND": 865477,
+   "GAL": 451389,
+   "AMEND": 1836183,
+   "Ours": 25857,
+   "Ours_run": "ours_cx_lr3e3_m4seq_1r100",
+   "pct_of_theta0": {
+    "FEND": 191.736,
+    "GAL": 100.0,
+    "AMEND": 406.785,
+    "Ours": 5.728
+   }
+  },
+  "qcnet/ind_dyn": {
+   "theta0": 7641825,
+   "FEND": 7641825,
+   "GAL": 7641825,
+   "AMEND": 26050310,
+   "Ours": 387973,
+   "Ours_run": "ours_cx1r_lr3e3",
+   "pct_of_theta0": {
+    "FEND": 100.0,
+    "GAL": 100.0,
+    "AMEND": 340.891,
+    "Ours": 5.077
+   }
+  },
+  "qcnet/lis_multi": {
+   "theta0": 7641825,
+   "FEND": 7641825,
+   "GAL": 7641825,
+   "AMEND": 26050310,
+   "Ours": 387973,
+   "Ours_run": "ours_cx1r_lr1e3",
+   "pct_of_theta0": {
+    "FEND": 100.0,
+    "GAL": 100.0,
+    "AMEND": 340.891,
+    "Ours": 5.077
+   }
+  },
+  "qcnet/lis_ny": {
+   "theta0": 7641825,
+   "FEND": 7641825,
+   "GAL": 7641825,
+   "AMEND": 26050310,
+   "Ours": 226097,
+   "Ours_run": "ours_cx1r_lr1e3dec",
+   "pct_of_theta0": {
+    "FEND": 100.0,
+    "GAL": 100.0,
+    "AMEND": 340.891,
+    "Ours": 2.959
+   }
+  },
+  "rhp/ind_dyn": {
+   "theta0": 704838,
+   "FEND": 708998,
+   "GAL": 704838,
+   "AMEND": 2114514,
+   "Ours": 33972,
+   "Ours_run": "cx1rlr3e3gdar1l05",
+   "pct_of_theta0": {
+    "FEND": 100.59,
+    "GAL": 100.0,
+    "AMEND": 300.0,
+    "Ours": 4.82
+   }
+  },
+  "rhp/lis_multi": {
+   "theta0": 704838,
+   "FEND": 708998,
+   "GAL": 704838,
+   "AMEND": 2114514,
+   "Ours": 59828,
+   "Ours_run": "cx1r",
+   "pct_of_theta0": {
+    "FEND": 100.59,
+    "GAL": 100.0,
+    "AMEND": 300.0,
+    "Ours": 8.488
+   }
+  },
+  "rhp/lis_ny": {
+   "theta0": 704838,
+   "FEND": 708998,
+   "GAL": 704838,
+   "AMEND": 2114514,
+   "Ours": 59828,
+   "Ours_run": "cx1r",
+   "pct_of_theta0": {
+    "FEND": 100.59,
+    "GAL": 100.0,
+    "AMEND": 300.0,
+    "Ours": 8.488
+   }
+  }
+ },
+ "detail": {
+  "tutr/ind_dyn": {
+   "Vanilla": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/ind_dyn/vanilla/ckpt/inDdyn_init_mf2_p50/best_0-199.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 865477,
+    "files": [
+     [
+      "tutr/ind_dyn/fend/c1/all/ep001_state.pth",
+      865477,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/ind_dyn/gal/arm/cycle1/ckpt/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 1836183,
+    "files": [
+     [
+      "tutr/ind_dyn/amend/expert0/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/ind_dyn/amend/expert1/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/ind_dyn/amend/expert2/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/ind_dyn/amend/router.pth",
+      482016,
+      [
+       "enc",
+       "head"
+      ]
+     ]
+    ]
+   },
+   "Ours": {
+    "run": "ours_cx_lr3e3_m4seq_1r100",
+    "lora_params": null,
+    "meta": "tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/r1/lora_meta.json",
+    "meta_head": {
+     "r": 4,
+     "alpha": 2.0,
+     "targets": "[['embedding.weight', 'linear', 4, 832], ['mode_encoder.layers.0.attn.w_key.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_query.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_value.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.fc_out.weight', 'linear', 4, 1024]",
+     "n_targets": 24,
+     "n_linear": 24,
+     "n_mha_in_proj": 0,
+     "lora_params_total": 25857,
+     "frozen_backbone_numel": 451389,
+     "impl": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/o13_lora.py",
+     "rule": "W = W0 + (α/r)·B·A, A kaiming_uniform(a=√5), B=0, r_eff = min(r, d_out, d_in)"
+    }
+   }
+  },
+  "tutr/lis_multi": {
+   "Vanilla": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/lis_multi/vanilla/ckpt/LISM_init_p50/best_0-199.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 865477,
+    "files": [
+     [
+      "tutr/lis_multi/fend/c1/all/ep001_state.pth",
+      865477,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/lis_multi/gal/arm/cycle1/ckpt/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 1836183,
+    "files": [
+     [
+      "tutr/lis_multi/amend/expert0/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_multi/amend/expert1/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_multi/amend/expert2/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_multi/amend/router.pth",
+      482016,
+      [
+       "enc",
+       "head"
+      ]
+     ]
+    ]
+   },
+   "Ours": {
+    "run": "ours_cx_lr3e4_r4_1r100",
+    "lora_params": null,
+    "meta": "tutr/lis_multi/ours_cx_lr3e4_r4_1r100/r1/lora_meta.json",
+    "meta_head": {
+     "r": 4,
+     "alpha": 2.0,
+     "targets": "[['embedding.weight', 'linear', 4, 832], ['mode_encoder.layers.0.attn.w_key.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_query.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_value.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.fc_out.weight', 'linear', 4, 1024]",
+     "n_targets": 24,
+     "n_linear": 24,
+     "n_mha_in_proj": 0,
+     "lora_params_total": 25857,
+     "frozen_backbone_numel": 451389,
+     "impl": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/o13_lora.py",
+     "rule": "W = W0 + (α/r)·B·A, A kaiming_uniform(a=√5), B=0, r_eff = min(r, d_out, d_in)"
+    }
+   }
+  },
+  "tutr/lis_ny": {
+   "Vanilla": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/lis_ny/vanilla/ckpt/LISN_init_p50/best_0-199.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 865477,
+    "files": [
+     [
+      "tutr/lis_ny/fend/c1/all/ep001_state.pth",
+      865477,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 451389,
+    "files": [
+     [
+      "tutr/lis_ny/gal/arm/cycle1/ckpt/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 1836183,
+    "files": [
+     [
+      "tutr/lis_ny/amend/expert0/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_ny/amend/expert1/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_ny/amend/expert2/best.pth",
+      451389,
+      [
+       "embedding.weight",
+       "embedding.bias",
+       "mode_encoder.layers.0.attn.w_key.weight",
+       "mode_encoder.layers.0.attn.w_key.bias"
+      ]
+     ],
+     [
+      "tutr/lis_ny/amend/router.pth",
+      482016,
+      [
+       "enc",
+       "head"
+      ]
+     ]
+    ]
+   },
+   "Ours": {
+    "run": "ours_cx_lr3e3_m4seq_1r100",
+    "lora_params": null,
+    "meta": "tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/r1/lora_meta.json",
+    "meta_head": {
+     "r": 4,
+     "alpha": 2.0,
+     "targets": "[['embedding.weight', 'linear', 4, 832], ['mode_encoder.layers.0.attn.w_key.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_query.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.w_value.weight', 'linear', 4, 1024], ['mode_encoder.layers.0.attn.fc_out.weight', 'linear', 4, 1024]",
+     "n_targets": 24,
+     "n_linear": 24,
+     "n_mha_in_proj": 0,
+     "lora_params_total": 25857,
+     "frozen_backbone_numel": 451389,
+     "impl": "/media/user/서도현7/TUTR_ours_v7/FEND_GALTraj/predictor/percycle/o13_lora.py",
+     "rule": "W = W0 + (α/r)·B·A, A kaiming_uniform(a=√5), B=0, r_eff = min(r, d_out, d_in)"
+    }
+   }
+  },
+  "qcnet/ind_dyn": {
+   "Vanilla": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/ind_dyn/vanilla/lightning_logs/version_0/checkpoints/best_0-199.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/ind_dyn/fend/c1/lightning_logs/version_0/checkpoints/best-epoch001-val_minADE51.4248.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/ind_dyn/gal/r1/train/lightning_logs/version_0/checkpoints/best-epoch001-val_minADE51.4403.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 26050310,
+    "files": [
+     [
+      "qcnet/ind_dyn/amend/expert0/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/ind_dyn/amend/expert1/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/ind_dyn/amend/expert2/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/ind_dyn/amend/router.pt",
+      3124835,
+      [
+       "enc",
+       "head"
+      ]
+     ]
+    ]
+   },
+   "Ours": {
+    "run": "ours_cx1r_lr3e3",
+    "lora_params": 387973,
+    "by_part": {
+     "encoder": 161876,
+     "decoder": 226097
+    },
+    "frozen_backbone_numel": 7640033,
+    "r": 4,
+    "meta": "qcnet/ind_dyn/ours_cx1r_lr3e3/r1/train/lora_meta.json"
+   }
+  },
+  "qcnet/lis_multi": {
+   "Vanilla": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_multi/vanilla/lightning_logs/version_0/checkpoints/best_0-199.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_multi/fend/c1/lightning_logs/version_0/checkpoints/best-epoch006-val_minADE50.4630.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_multi/gal/r1/train/lightning_logs/version_0/checkpoints/best-epoch001-val_minADE50.4630.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "error": "AssertionError('qcnet/lis_multi/amend/expert0/amend_best_state.pt')"
+   },
+   "Ours": {
+    "run": "ours_cx1r_lr1e3",
+    "lora_params": 387973,
+    "by_part": {
+     "encoder": 161876,
+     "decoder": 226097
+    },
+    "frozen_backbone_numel": 7640033,
+    "r": 4,
+    "meta": "qcnet/lis_multi/ours_cx1r_lr1e3/r1/train.fail_cxcheck_20261207/lora_meta.json"
+   }
+  },
+  "qcnet/lis_ny": {
+   "Vanilla": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_ny/vanilla/lightning_logs/version_0/checkpoints/best_0-199.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_ny/fend/c1/lightning_logs/version_0/checkpoints/best-epoch023-val_minADE50.6003.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "GAL": {
+    "numel": 7641825,
+    "files": [
+     [
+      "qcnet/lis_ny/gal/r1/train/lightning_logs/version_0/checkpoints/best-epoch009-val_minADE50.5718.ckpt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 26050310,
+    "files": [
+     [
+      "qcnet/lis_ny/amend/expert0/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/lis_ny/amend/expert1/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/lis_ny/amend/expert2/amend_best_state.pt",
+      7641825,
+      [
+       "encoder.map_encoder.type_pt_emb.weight",
+       "encoder.map_encoder.side_pt_emb.weight",
+       "encoder.map_encoder.type_pl_emb.weight",
+       "encoder.map_encoder.int_pl_emb.weight"
+      ]
+     ],
+     [
+      "qcnet/lis_ny/amend/router.pt",
+      3124835,
+      [
+       "enc",
+       "head"
+      ]
+     ]
+    ]
+   },
+   "Ours": {
+    "run": "ours_cx1r_lr1e3dec",
+    "lora_params": 226097,
+    "by_part": {
+     "decoder": 226097
+    },
+    "frozen_backbone_numel": 7640033,
+    "r": 4,
+    "meta": "qcnet/lis_ny/ours_cx1r_lr1e3dec/r1/train/lora_meta.json"
+   }
+  },
+  "rhp/ind_dyn": {
+   "Vanilla": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/ind_dyn/vanilla/ckpt/best200_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/vanilla/ckpt/best200_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/vanilla/ckpt/best200_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 708998,
+    "files": [
+     [
+      "rhp/ind_dyn/fend/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/fend/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/fend/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/fend/c1/ckpt/best_fend.pt",
+      4160,
+      [
+       "proj",
+       "epoch",
+       "lam",
+       "labels"
+      ]
+     ]
+    ],
+    "best_fend_keys": {
+     "proj": 4160,
+     "epoch": 0,
+     "lam": 0,
+     "labels": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/fend/labels.pt"
+    }
+   },
+   "GAL": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/ind_dyn/gal/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/gal/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/gal/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 2114514,
+    "files": [
+     [
+      "rhp/ind_dyn/amend/expert0/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert0/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert0/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert2/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert2/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/ind_dyn/amend/expert2/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ],
+    "router_files": [
+     "rhp/ind_dyn/amend/_router/steps.jsonl",
+     "rhp/ind_dyn/amend/router.jsonl",
+     "rhp/ind_dyn/amend/router.log",
+     "rhp/ind_dyn/amend/router.pth",
+     "rhp/ind_dyn/amend/router_argv.json",
+     "rhp/ind_dyn/amend/router_best.json",
+     "rhp/ind_dyn/amend/router_choice.npz",
+     "rhp/ind_dyn/amend/router_choice_test.npz"
+    ]
+   },
+   "Ours": {
+    "run": "cx1rlr3e3gdar1l05",
+    "lora_params": 33972,
+    "by_part": {
+     "gda": 33972
+    },
+    "frozen_backbone_numel": 704838,
+    "r": 4,
+    "meta": "rhp/ind_dyn/cx1rlr3e3gdar1l05/r1/lora_meta.json"
+   }
+  },
+  "rhp/lis_multi": {
+   "Vanilla": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/lis_multi/vanilla/ckpt/best200_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/vanilla/ckpt/best200_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/vanilla/ckpt/best200_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 708998,
+    "files": [
+     [
+      "rhp/lis_multi/fend/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/fend/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/fend/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_multi/fend/c1/ckpt/best_fend.pt",
+      4160,
+      [
+       "proj",
+       "epoch",
+       "lam",
+       "labels"
+      ]
+     ]
+    ],
+    "best_fend_keys": {
+     "proj": 4160,
+     "epoch": 16,
+     "lam": 0,
+     "labels": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/fend/labels.pt"
+    }
+   },
+   "GAL": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/lis_multi/gal/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/gal/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/gal/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 2114514,
+    "files": [
+     [
+      "rhp/lis_multi/amend/expert0/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert0/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert0/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert2/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert2/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_multi/amend/expert2/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ],
+    "router_files": [
+     "rhp/lis_multi/amend/_router/steps.jsonl",
+     "rhp/lis_multi/amend/router.jsonl",
+     "rhp/lis_multi/amend/router.log",
+     "rhp/lis_multi/amend/router.pth",
+     "rhp/lis_multi/amend/router_argv.json",
+     "rhp/lis_multi/amend/router_best.json",
+     "rhp/lis_multi/amend/router_choice.npz",
+     "rhp/lis_multi/amend/router_choice_test.npz"
+    ]
+   },
+   "Ours": {
+    "run": "cx1r",
+    "lora_params": 59828,
+    "by_part": {
+     "g": 23216,
+     "f": 2640,
+     "gda": 33972
+    },
+    "frozen_backbone_numel": 704838,
+    "r": 4,
+    "meta": "rhp/lis_multi/cx1r/r1/lora_meta.json"
+   }
+  },
+  "rhp/lis_ny": {
+   "Vanilla": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/lis_ny/vanilla/ckpt/best200_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/vanilla/ckpt/best200_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/vanilla/ckpt/best200_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "FEND": {
+    "numel": 708998,
+    "files": [
+     [
+      "rhp/lis_ny/fend/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/fend/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/fend/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_ny/fend/c1/ckpt/best_fend.pt",
+      4160,
+      [
+       "proj",
+       "epoch",
+       "lam",
+       "labels"
+      ]
+     ]
+    ],
+    "best_fend_keys": {
+     "proj": 4160,
+     "epoch": 28,
+     "lam": 0,
+     "labels": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/fend/labels.pt"
+    }
+   },
+   "GAL": {
+    "numel": 704838,
+    "files": [
+     [
+      "rhp/lis_ny/gal/c1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/gal/c1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/gal/c1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ]
+   },
+   "AMEND": {
+    "numel": 2114514,
+    "files": [
+     [
+      "rhp/lis_ny/amend/expert0/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert0/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert0/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert1/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert1/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert1/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert2/ckpt/best_g.tar",
+      254258,
+      [
+       "Q",
+       "risk_para",
+       "risk_attn_layers.in_proj_weight",
+       "risk_attn_layers.in_proj_bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert2/ckpt/best_f.tar",
+      12820,
+      [
+       "goal_pred.weight",
+       "goal_pred.bias"
+      ]
+     ],
+     [
+      "rhp/lis_ny/amend/expert2/ckpt/best_gda.tar",
+      437760,
+      [
+       "linear1.weight",
+       "linear1.bias",
+       "lstm.weight_ih_l0",
+       "lstm.weight_hh_l0"
+      ]
+     ]
+    ],
+    "router_files": [
+     "rhp/lis_ny/amend/_router/steps.jsonl",
+     "rhp/lis_ny/amend/router.jsonl",
+     "rhp/lis_ny/amend/router.log",
+     "rhp/lis_ny/amend/router.pth",
+     "rhp/lis_ny/amend/router_argv.json",
+     "rhp/lis_ny/amend/router_best.json",
+     "rhp/lis_ny/amend/router_choice.npz",
+     "rhp/lis_ny/amend/router_choice_test.npz",
+     "rhp/lis_ny/amend/router_choice_val.npz"
+    ]
+   },
+   "Ours": {
+    "run": "cx1r",
+    "lora_params": 59828,
+    "by_part": {
+     "g": 23216,
+     "f": 2640,
+     "gda": 33972
+    },
+    "frozen_backbone_numel": 704838,
+    "r": 4,
+    "meta": "rhp/lis_ny/cx1r/r1/lora_meta.json"
+   }
+  }
+ },
+ "notes": {
+  "count": "elements of every tensor in the saved model state; optimizer/scheduler entries excluded",
+  "rhp_amend": "three experts only (2,114,514); no router weight file is left under runs/rhp/*/amend/_router, so the router is NOT counted",
+  "tutr_fend": "865,477 because the FEND decoder (reg_head, 421,828) replaces the TUTR regression head (7,740)",
+  "rhp_fend": "708,998 = theta0 + projection head 4,160 (training only)",
+  "inference": "forward passes per sample: Vanilla/FEND/GAL 1; AMEND router + 1 expert (amend_compose.py: output = the expert the router chose); Ours 2 (theta0 + expert) + fusion. Forward time in ms NOT measured.",
+  "fuse_time_cpu": {
+   "tutr/ind_dyn": {
+    "n": 11253,
+    "m": 4,
+    "us_per_sample": 10.67
+   },
+   "tutr/lis_multi": {
+    "n": 18637,
+    "m": 2,
+    "us_per_sample": 8.08
+   },
+   "tutr/lis_ny": {
+    "n": 3133,
+    "m": 4,
+    "us_per_sample": 6.33
+   },
+   "how": "msel.fuse_seq on the whole test dump, numpy, CPU, median of 5"
+  }
+ }
+}

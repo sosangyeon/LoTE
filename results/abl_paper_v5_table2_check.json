@@ -1,0 +1,389 @@
+[
+ {
+  "cell": "tutr/ind_dyn",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+  "m_val": 4,
+  "m_paper": 4,
+  "vanilla": [
+   12.346466304645313,
+   38.01001483679525,
+   13.891574546136257,
+   2.2391697330513285
+  ],
+  "vanilla_paper": [
+   12.346,
+   38.01,
+   13.892,
+   2.239
+  ],
+  "loce": [
+   9.82203916726121,
+   34.50482195845697,
+   11.654811973095812,
+   1.8978021183472835
+  ],
+  "loce_paper": [
+   9.822,
+   34.505,
+   11.655,
+   1.898
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 1.8978,
+   "top1": 9.822,
+   "colI_reorder": 206,
+   "colII_reorder": 1850
+  },
+  "registry_m": 4,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/tutr/ind_dyn/ours_cx_lr3e3_m4seq_1r100",
+  "registry_is_paper_run": true
+ },
+ {
+  "cell": "tutr/lis_multi",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/test_dump/cx_lr3e4_r4_1r100_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100/val_dump2/cx_lr3e4_r4_1r100_val_traj.npz",
+  "m_val": 2,
+  "m_paper": 2,
+  "vanilla": [
+   5.001827872898143,
+   7.597789343778505,
+   6.276048901730719,
+   0.8334849115105399
+  ],
+  "vanilla_paper": [
+   5.002,
+   7.598,
+   6.276,
+   0.833
+  ],
+  "loce": [
+   4.160495545031436,
+   6.090035949991952,
+   5.071603977002667,
+   0.7923414190849699
+  ],
+  "loce_paper": [
+   4.16,
+   6.09,
+   5.072,
+   0.792
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 0.7923,
+   "top1": 4.16,
+   "colI_reorder": 42,
+   "colII_reorder": 267
+  },
+  "registry_m": 2,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_multi/ours_cx_lr3e4_r4_1r100",
+  "registry_is_paper_run": true
+ },
+ {
+  "cell": "tutr/lis_ny",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/test_dump/cx_lr3e3_m4seq_1r100_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100/val_dump2/cx_lr3e3_m4seq_1r100_val_traj.npz",
+  "m_val": 4,
+  "m_paper": 4,
+  "vanilla": [
+   6.479282064174107,
+   26.843281200127674,
+   7.557244384883191,
+   1.3717323207181176
+  ],
+  "vanilla_paper": [
+   6.479,
+   26.843,
+   7.557,
+   1.372
+  ],
+  "loce": [
+   3.7197868893859587,
+   4.979253112033195,
+   4.5270632230973655,
+   1.0021729575728489
+  ],
+  "loce_paper": [
+   3.72,
+   4.979,
+   4.527,
+   1.002
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 1.0022,
+   "top1": 3.72,
+   "colI_reorder": 0,
+   "colII_reorder": 37
+  },
+  "registry_m": 4,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/tutr/lis_ny/ours_cx_lr3e3_m4seq_1r100",
+  "registry_is_paper_run": true
+ },
+ {
+  "cell": "qcnet/ind_dyn",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/test/ours_cx1r_lr3e3_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/val/ours_cx1r_lr3e3_val_traj.npz",
+  "m_val": 2,
+  "m_paper": 2,
+  "vanilla": [
+   8.36055065658916,
+   21.912091988130562,
+   10.740659061148461,
+   1.3070616440555332
+  ],
+  "vanilla_paper": [
+   8.361,
+   21.912,
+   10.741,
+   1.307
+  ],
+  "loce": [
+   7.465478434915495,
+   19.788575667655785,
+   9.956795801837107,
+   1.2657282505660037
+  ],
+  "loce_paper": [
+   7.465,
+   19.789,
+   9.957,
+   1.266
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 1.2627,
+   "top1": 7.498,
+   "colI_reorder": 172,
+   "colII_reorder": 1402
+  },
+  "registry_m": 4,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/ind_dyn/ours_cx1r_lr3e3",
+  "registry_is_paper_run": false
+ },
+ {
+  "cell": "qcnet/lis_multi",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/test/ours_cx1r_lr1e3_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/val/ours_cx1r_lr1e3_val_traj.npz",
+  "m_val": 3,
+  "m_paper": 3,
+  "vanilla": [
+   2.981795456738046,
+   1.2072758491173472,
+   3.89780054380497,
+   0.4574638041209509
+  ],
+  "vanilla_paper": [
+   2.982,
+   1.207,
+   3.898,
+   0.457
+  ],
+  "loce": [
+   2.7541311067645657,
+   0.8853356226860546,
+   3.5741443359625023,
+   0.45565849067406955
+  ],
+  "loce_paper": [
+   2.754,
+   0.885,
+   3.574,
+   0.456
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 0.449,
+   "top1": 2.809,
+   "colI_reorder": 32,
+   "colII_reorder": 204
+  },
+  "registry_m": 1,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_multi/ours_cx1r_lr3e3",
+  "registry_is_paper_run": false
+ },
+ {
+  "cell": "qcnet/lis_ny",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/test/ours_cx1r_lr1e3dec_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/val/ours_cx1r_lr1e3dec_val_traj.npz",
+  "m_val": 1,
+  "m_paper": 1,
+  "vanilla": [
+   3.3929895736271924,
+   1.2448132780082988,
+   5.1303631700135,
+   0.551923646799956
+  ],
+  "vanilla_paper": [
+   3.393,
+   1.245,
+   5.13,
+   0.552
+  ],
+  "loce": [
+   2.571650774835494,
+   0.8617938078518992,
+   3.365597623856656,
+   0.5278789140590706
+  ],
+  "loce_paper": [
+   2.572,
+   0.862,
+   3.366,
+   0.528
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 0.5279,
+   "top1": 2.572,
+   "colI_reorder": 0,
+   "colII_reorder": 19
+  },
+  "registry_m": 1,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/qcnet/lis_ny/ours_cx1r_lr1e3dec",
+  "registry_is_paper_run": true
+ },
+ {
+  "cell": "rhp/ind_dyn",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/test/ours_cx1r_lr3e3gdar1l05_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/val/ours_cx1r_lr3e3gdar1l05_val_traj.npz",
+  "m_val": 2,
+  "m_paper": 2,
+  "vanilla": [
+   7.393210035379843,
+   20.24295252225519,
+   9.29502858273515,
+   1.3680951178147307
+  ],
+  "vanilla_paper": [
+   7.393,
+   20.243,
+   9.295,
+   1.368
+  ],
+  "loce": [
+   6.90406719025894,
+   20.530415430267063,
+   9.049060692039523,
+   1.3594170445134537
+  ],
+  "loce_paper": [
+   6.904,
+   20.53,
+   9.049,
+   1.359
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 1.3557,
+   "top1": 7.009,
+   "colI_reorder": 128,
+   "colII_reorder": 1499
+  },
+  "registry_m": 1,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/rhp/ind_dyn/cx1rlr3e3gda",
+  "registry_is_paper_run": false
+ },
+ {
+  "cell": "rhp/lis_multi",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/test/ours_cx1r_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/val/ours_cx1r_val_traj.npz",
+  "m_val": 4,
+  "m_paper": 4,
+  "vanilla": [
+   3.4990590393172982,
+   2.6238128454150345,
+   4.576029942666184,
+   0.646595809185213
+  ],
+  "vanilla_paper": [
+   3.499,
+   2.624,
+   4.576,
+   0.647
+  ],
+  "loce": [
+   3.3803521604869853,
+   2.3769920051510436,
+   4.409659671282728,
+   0.636136958550446
+  ],
+  "loce_paper": [
+   3.38,
+   2.377,
+   4.41,
+   0.636
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 0.6332,
+   "top1": 3.346,
+   "colI_reorder": 16,
+   "colII_reorder": 170
+  },
+  "registry_m": 1,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_multi/cx1r",
+  "registry_is_paper_run": false
+ },
+ {
+  "cell": "rhp/lis_ny",
+  "test_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/test/ours_cx1r_test_traj.npz",
+  "val_dump": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/val/ours_cx1r_val_traj.npz",
+  "m_val": 1,
+  "m_paper": 1,
+  "vanilla": [
+   3.5635350185119874,
+   4.372805617618895,
+   4.678077432000098,
+   0.787013661110916
+  ],
+  "vanilla_paper": [
+   3.564,
+   4.373,
+   4.678,
+   0.787
+  ],
+  "loce": [
+   3.5231844021852954,
+   4.053622725821896,
+   4.642031925993399,
+   0.7894586825237692
+  ],
+  "loce_paper": [
+   3.523,
+   4.054,
+   4.642,
+   0.789
+  ],
+  "vanilla_match": true,
+  "loce_match": true,
+  "m_match": true,
+  "registry_test": {
+   "minADE5": 0.7895,
+   "top1": 3.523,
+   "colI_reorder": 4,
+   "colII_reorder": 21
+  },
+  "registry_m": 1,
+  "registry_run": "/media/user/서도현7/TB_SCI/s300/runs/rhp/lis_ny/cx1r",
+  "registry_is_paper_run": true
+ }
+]

@@ -1,0 +1,2 @@
+# (2026-12-05 보완 전문가, QCNet) method.yaml 값 그대로(GAL 원 레시피). 바꾼 줄 = arm_suffix 하나(산출물 폴더 {ds}_qcnet_galtraj_s300cxsmoke → TB_SCI/s300/runs/qcnet/<ds>/ours_cx/arm 링크).
+arm_suffix: _s300cxsmoke
