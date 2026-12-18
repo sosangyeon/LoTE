@@ -1,6 +1,6 @@
-# LoCE
+# LoTE
 
-Code for the paper "LoCE: low-rank complement expert for long-tail trajectory prediction with a frozen predictor" (draft v5/v6, 2026-12-18).
+Code for the paper "LoTE: Low-Rank Tail Expert Trained on Diffusion-Generated Scenes for Long-Tail Trajectory Prediction" (draft v11, 2026-12-18). The method was named LoCE up to draft v10, and the result files keep that name.
 
 ## Layout
 
@@ -14,7 +14,7 @@ Code for the paper "LoCE: low-rank complement expert for long-tail trajectory pr
 
 ## What was checked
 
-`results/abl_paper_v5_table2_check.json`: the Vanilla and LoCE rows of Table 2 (nine backbone-dataset pairs, four metrics, 72 numbers) and the nine slot numbers m were recomputed from the stored Val and Test outputs and equal the paper to three decimals.
+`results/abl_paper_v5_table2_check.json`: the Vanilla and LoTE rows of Table 2 (nine backbone-dataset pairs, four metrics, 72 numbers) and the nine slot numbers m were recomputed from the stored Val and Test outputs and equal the paper to three decimals.
 
 ## Not included
 
